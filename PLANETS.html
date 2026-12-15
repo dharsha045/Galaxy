@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galaxy Universe</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    background: #03000d;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+/* Galaxy background */
+.space {
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(circle at 50% 50%, #28105a 0%, #10051f 35%, #03000d 75%);
+    overflow: hidden;
+}
+
+.stars {
+    position: absolute;
+    inset: -50%;
+    background-image:
+      radial-gradient(2px 2px at 40px 60px, white, transparent),
+      radial-gradient(2px 2px at 150px 180px, #a98aff, transparent),
+      radial-gradient(1px 1px at 300px 90px, white, transparent),
+      radial-gradient(2px 2px at 400px 250px, #70cfff, transparent);
+    background-size: 500px 400px;
+    animation: stars 35s linear infinite;
+}
+
+.stars:nth-child(2) {
+    opacity: .5;
+    transform: scale(1.5);
+    animation-duration: 55s;
+}
+
+@keyframes stars {
+    from { transform: translateY(0); }
+    to { transform: translateY(400px); }
+}
+
+/* Center content */
+.content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    width: 90%;
+    z-index: 5;
+}
+
+h1 {
+    font-size: clamp(45px, 9vw, 100px);
+    letter-spacing: 8px;
+    background: linear-gradient(90deg, #fff, #a56bff, #00d9ff);
+    background-clip: text;
+    color: transparent;
+    animation: glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from { filter: drop-shadow(0 0 5px #8b42ff); }
+    to { filter: drop-shadow(0 0 25px #00cfff); }
+}
+
+p {
+    margin-top: 20px;
+    color: #c9b9ef;
+    letter-spacing: 5px;
+    font-size: 13px;
+}
+
+/* Planet */
+.planet {
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    top: 15%;
+    right: 15%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #e5b5ff, #7628d9 50%, #17002c);
+    box-shadow: 0 0 50px #812bff;
+    animation: float 6s ease-in-out infinite;
+}
+
+.planet::after {
+    content: "";
+    position: absolute;
+    width: 190px;
+    height: 50px;
+    border: 3px solid #a879ff;
+    border-radius: 50%;
+    top: 40px;
+    left: -30px;
+    transform: rotate(-25deg);
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(-30px) rotate(15deg); }
+}
+
+/* Shooting star */
+.shooting {
+    position: absolute;
+    top: 20%;
+    left: -100px;
+    width: 100px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, white);
+    transform: rotate(-35deg);
+    animation: shoot 5s linear infinite;
+}
+
+@keyframes shoot {
+    0% { left: -100px; top: 20%; opacity: 0; }
+    10% { opacity: 1; }
+    50% { left: 110%; top: 80%; opacity: 0; }
+    100% { left: 110%; top: 80%; opacity: 0; }
+}
+
+/* Button */
+button {
+    margin-top: 35px;
+    padding: 15px 35px;
+    border: 1px solid #a56bff;
+    border-radius: 30px;
+    background: transparent;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    transition: .4s;
+}
+
+button:hover {
+    background: #842dff;
+    box-shadow: 0 0 30px #842dff;
+    transform: scale(1.08);
+}
+
+/* Mouse light */
+.light {
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: #792dff;
+    filter: blur(120px);
+    opacity: .18;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+}
+
+@media(max-width:600px) {
+    .planet {
+        width: 80px;
+        height: 80px;
+    }
+
+    .planet::after {
+        width: 120px;
+        height: 30px;
+        top: 25px;
+        left: -20px;
+    }
+
+    h1 { letter-spacing: 3px; }
+    p { letter-spacing: 2px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="space">
+    <div class="stars"></div>
+    <div class="stars"></div>
+    <div class="planet"></div>
+    <div class="shooting"></div>
+</div>
+
+<div class="light" id="light"></div>
+
+<div class="content">
+    <h1>UNIVERSE</h1>
+    <p>EXPLORE THE INFINITE GALAXY</p>
+    <button onclick="explore()">EXPLORE SPACE ↗</button>
+</div>
+
+<script>
+const light = document.getElementById("light");
+
+document.addEventListener("mousemove", (e) => {
+    light.style.left = e.clientX + "px";
+    light.style.top = e.clientY + "px";
+});
+
+function explore() {
+    document.querySelector("h1").textContent = "INFINITE";
+    document.querySelector("p").textContent =
+        "THE UNIVERSE HAS NO LIMITS";
+}
+</script>
+
+</body>
+</html>
